@@ -5,17 +5,21 @@ Public License, as separate shared libraries (`lib*.so`). This repository is whe
 patches and build scripts are published, as those licences require.
 
 **Full source archive (everything needed to rebuild the libraries exactly as shipped):**
-[Releases › v1.0.0](../../releases/tag/v1.0.0) › `juno-lgpl-media-src-1.0.0.tar.xz` (SHA-256 in the `.sha256` file next to it).
-It applies to Juno Player 1.0.0 and later versions until a newer release appears here.
+[Releases](../../releases): the latest release's `juno-lgpl-media-src-<version>.tar.xz` matches the
+current Juno Player; each release says which app versions it applies to. SHA-256 sums are in the
+`.sha256` file next to each archive.
 
-This repository itself holds the patches against upstream and the build driver; the archive's own
-README follows.
+This repository itself holds the patches against upstream and the build driver; the current archive's
+own README follows.
 
 ---
 
-
 This archive holds the exact sources, patches and build scripts for the LGPL libraries Juno Player
-ships as shared libraries (`lib*.so`) in `juno-media-lgpl-1.0.0.aar`. Built 2026-11-30.
+ships as shared libraries (`lib*.so`) in `juno-media-lgpl-1.0.1.aar`. Built 2026-12-07.
+
+Changes since 1.0.0: FFmpeg is configured with `--disable-filters` plus
+`--enable-filter=aformat,anull,aresample,volume,equalizer,lowshelf,highshelf,acompressor,alimiter`
+(all LGPL), for Juno's equaliser and night mode in mpv. Nothing else changed.
 
 ## What ships in the app
 
