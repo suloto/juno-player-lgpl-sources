@@ -15,9 +15,13 @@ own README follows.
 ---
 
 This archive holds the exact sources, patches and build scripts for the LGPL libraries Juno Player
-ships as shared libraries (`lib*.so`) in `juno-media-lgpl-1.0.1.aar`. Built 2026-12-07.
+ships as shared libraries (`lib*.so`) in `juno-media-lgpl-1.0.2.aar`. Built 2026-12-08.
 
-Changes since 1.0.0: FFmpeg is configured with `--disable-filters` plus
+Changes since 1.0.1: mpv gains one audio filter, `junostretch` (`patches/mpv-junostretch.patch`): tempo change
+with pitch kept, using Signalsmith Stretch 1.1.0 (MIT), for clearer sound when a video is slowed down.
+Juno's additions to mpv are under LGPL v2.1 or later, like mpv. Nothing else changed.
+
+Changes in 1.0.1 (since 1.0.0): FFmpeg is configured with `--disable-filters` plus
 `--enable-filter=aformat,anull,aresample,volume,equalizer,lowshelf,highshelf,acompressor,alimiter`
 (all LGPL), for Juno's equaliser and night mode in mpv. Nothing else changed.
 
@@ -30,10 +34,11 @@ Changes since 1.0.0: FFmpeg is configured with `--disable-filters` plus
 | libplayer.so + `dev.jdtech.mpv.MPVLib` | libmpv-android v1.0.0 JNI glue | MIT |
 | libffmpegJNI.so + `androidx.media3.decoder.ffmpeg.*` | androidx/media tag 1.9.4, `libraries/decoder_ffmpeg`, unmodified, linked against the shared FFmpeg above | Apache-2.0 |
 | libjunothumb.so + `app.juno.media.FfmpegFrameGrabber` | Juno's thumbnail glue, linked against the shared FFmpeg above | Juno (included so the AAR rebuilds as shipped) |
+| libjunostretch.so + `app.juno.media.SignalsmithStretch` | Signalsmith Stretch 1.1.0 with Juno's JNI glue, for the Media3 engine (the same stretcher is inside libmpv.so as the `junostretch` filter) | MIT (Signalsmith); Juno's glue included so the AAR rebuilds as shipped |
 | libc++_shared.so | Android NDK r29 (29.0.14206865) | Apache-2.0 with LLVM exception |
 
 Statically linked into the FFmpeg/mpv libraries: dav1d 1.5.3 (BSD-2), Mbed TLS 3.6.6 (Apache-2.0),
-libxml2 2.15.2 (MIT), libass 0.17.4 (ISC), FreeType 2.14.3 (FTL), HarfBuzz 14.1.0 (MIT), FriBidi 1.0.16
+libxml2 2.15.2 (MIT), Signalsmith Stretch 1.1.0 (MIT, inside libmpv.so), libass 0.17.4 (ISC), FreeType 2.14.3 (FTL), HarfBuzz 14.1.0 (MIT), FriBidi 1.0.16
 (LGPL-2.1+), fontconfig 2.17.1 (MIT-style), libunibreak 6.1 (zlib), Lua 5.2.4 (MIT), libplacebo 7.360.1
 (LGPL-2.1+, with header-only fast_float under MIT). No GPL component is included; libpostproc is not built.
 
